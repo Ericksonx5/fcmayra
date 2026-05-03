@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumpleaños Mayrita</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="starCanvas"></canvas>
+    <div class="date-time-container">
+        <div id="clock"></div>
+        <div id="date"></div>
+    </div>
+    <div class="music-player">
+        <audio id="birthdaySong" src="https://www.dropbox.com/scl/fi/wcudnkz5l5ybsojfi58br/cancion-de-Cumpleanos-para-El-amor-de-mi-vida.mp3?rlkey=5mssqdq3jyydo4yk9n5uydrtx&st=s41tfo7l&raw=1" autoplay loop controls></audio>
+    </div>
+
+    <!-- Vista Principal -->
+    <div id="view-home" class="postcard-container">
+        <h1>¡Feliz Cumpleaños Mayra!</h1>
+        <img src="img/pastel.png" alt="Pastel de Cumpleaños" class="birthday-cake">
+        <p>¡Feliz cumpleaños, Mayra! 🎉<br>
+        Espero que la pases súper bien en tu día.<br>
+        Que todos tus deseos se cumplan hoy y siempre.<br>
+        ¡Disfruta mucho este nuevo año de vida! 💫</p>
+        <button id="wishButton">✨ Pide tu deseo ✨</button>
+        <div id="wishInputArea">
+            <textarea id="wishInput" placeholder="Escribe tu deseo aquí..." rows="4"></textarea>
+            <button id="submitWishButton">🚀 Enviar Deseo a las Estrellas</button>
+        </div>
+    </div>
+
+    <!-- Vista de Éxito (Deseo Enviado) -->
+    <div id="view-success" class="postcard-container" style="display: none;">
+        <h1>💫 ¡Deseo enviado! 💫</h1>
+        <p>Tu deseo está viajando a las estrellas para cumplirse.</p>
+        <button id="resetButton">✨ Volver a empezar</button>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

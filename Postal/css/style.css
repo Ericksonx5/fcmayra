@@ -1,0 +1,252 @@
+/* Reset básico y box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Arial', sans-serif;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #000000;
+}
+
+#starCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+}
+
+/* Estilos para el reproductor de música en la esquina superior derecha */
+.music-player {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    border-radius: 50px;
+    padding: 5px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.music-player audio {
+    height: 30px;
+    width: 200px;
+    filter: invert(100%) opacity(0.7); /* Ajusta el color del reproductor nativo */
+}
+
+/* Estilos para el reloj y fecha en la esquina superior izquierda */
+.date-time-container {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 100;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(5px);
+    border-radius: 15px;
+    padding: 8px 15px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#clock {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #ffcc00;
+}
+
+#date {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-transform: capitalize;
+}
+
+.postcard-container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 40px;
+    max-width: 90%;
+    width: 600px;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+/* Aseguramos que las vistas ocultas no ocupen espacio ni bloqueen clicks */
+#view-success, #view-home {
+    transition: opacity 0.5s ease;
+}
+
+h1 {
+    font-size: clamp(1.4rem, 6vw, 3rem);
+    margin-bottom: 20px;
+    background: linear-gradient(45deg, #fff, #ffcc00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 20px rgba(255, 204, 0, 0.2);
+    white-space: nowrap;
+}
+
+.birthday-cake {
+    width: clamp(100px, 25vw, 220px);
+    height: auto;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 15px rgba(255, 204, 0, 0.4));
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.5s ease;
+    cursor: pointer;
+}
+
+.birthday-cake:hover {
+    transform: scale(1.15) rotate(5deg);
+    filter: drop-shadow(0 0 30px rgba(255, 204, 0, 0.8));
+}
+
+p {
+    font-size: clamp(0.85rem, 2.5vw, 1.2rem);
+    margin-bottom: 30px;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+#wishButton,
+#resetButton {
+    background: linear-gradient(45deg, #ffcc00, #ff9900);
+    color: #333;
+    border: none;
+    padding: 15px 35px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 5px 15px rgba(255, 204, 0, 0.4);
+    margin-top: 20px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 204, 0, 0.4); }
+    50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(255, 204, 0, 0.6); }
+    100% { transform: scale(1); box-shadow: 0 0 15px rgba(255, 204, 0, 0.4); }
+}
+
+#wishButton:hover,
+#resetButton:hover {
+    transform: translateY(-5px) scale(1.1);
+    box-shadow: 0 15px 30px rgba(255, 204, 0, 0.8);
+    background: linear-gradient(45deg, #ffdb4d, #ffcc00);
+}
+
+#wishButton[onclick] {
+    animation: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+#wishInputArea {
+    display: none;
+    margin-top: 20px;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+#wishInputArea.visible {
+    display: flex;
+    flex-direction: column;
+    opacity: 1;
+}
+
+#wishInput {
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    margin-bottom: 15px;
+    width: 100%;
+    max-width: 600px;
+    min-height: 100px;
+    resize: none;
+    font-family: inherit;
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    transition: all 0.3s ease;
+}
+
+#submitWishButton {
+    background: linear-gradient(45deg, #007bff, #00d4ff);
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+#submitWishButton:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(0, 123, 255, 0.5);
+    filter: brightness(1.1);
+}
+
+@media (max-width: 600px) {
+    .postcard-container { padding: 20px; width: 95%; }
+
+    .music-player {
+        top: 10px; /* Regresamos a la línea superior */
+        right: 5px;
+        padding: 2px 10px;
+    }
+
+    .music-player audio {
+        width: 140px; /* Reducimos el ancho considerablemente para que quepa */
+    }
+
+    .date-time-container {
+        top: 10px;
+        left: 5px;
+        padding: 5px 8px;
+        flex-direction: row; /* Reloj y fecha en una sola línea */
+        gap: 8px;
+        align-items: center;
+    }
+
+    #clock { font-size: 0.9rem; }
+    #date { font-size: 0.65rem; }
+}
+
+/* Ajuste para pantallas con poca altura (ej: celulares en horizontal) */
+@media (max-height: 500px) {
+    .postcard-container { padding: 10px; }
+    h1 { font-size: 1.2rem; margin-bottom: 5px; }
+    .birthday-cake { width: 70px; margin-bottom: 5px; }
+    p { font-size: 0.75rem; margin-bottom: 10px; }
+    #wishButton { padding: 8px 20px; margin-top: 5px; font-size: 0.9em; }
+    #wishInput { min-height: 70px; }
+}
